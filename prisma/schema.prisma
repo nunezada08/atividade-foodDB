@@ -1,0 +1,19 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model food {
+    id        Int      @id @default(autoincrement())
+    nome      String
+    descricao String?
+    categoria String
+    preco     Float
+    disponivel Boolean @default(true)
+    createdAt DateTime @default(now())
+
+    @@map("foods")
+}
